@@ -1,7 +1,12 @@
-/**
- * representa a la mascota registrada en la lcinica
- */
 package model;
+
+import exception.DatosInvalidosException;
+
+/**
+ * Representa una mascota registrada en la clínica veterinaria.
+ *
+ * Una mascota pertenece a un dueño y posee un historial médico.
+ */
 public class Mascota {
 
     private int id;
@@ -9,34 +14,78 @@ public class Mascota {
     private String especie;
     private String raza;
     private int edad;
-    //la mascota tiene dueño
     private Dueno dueno;
-    //el historial medico que pertenece a la mascota
-    private HistorialMedico historialMedico;
+
+    // Composición:
+    // el historial pertenece a la mascota y se crea junto con ella.
+    private final HistorialMedico historialMedico;
 
     /**
-     * constructor de la clase
-     * @param nombre Nombre de la mascota.
-     * @param especie Especie (Perro, Gato, etc.).
-     * @param raza Raza de la mascota.
-     * @param edad Edad en años.
-     * @param dueno Dueño de la mascota.
+     * Constructor de Mascota.
+     *
+     * @param id identificador de la mascota.
+     * @param nombre nombre de la mascota.
+     * @param especie especie.
+     * @param raza raza.
+     * @param edad edad en años.
+     * @param dueno dueño de la mascota.
+     * @throws DatosInvalidosException si algún dato es inválido.
      */
+    public Mascota(int id, String nombre, String especie,
+                   String raza, int edad, Dueno dueno)
+            throws DatosInvalidosException {
 
-    public Mascota(int id, String nombre, String especie, String raza, int edad, Dueno dueno) {
+        validarDatos(id, nombre, especie, raza, edad, dueno);
+
         this.id = id;
         this.nombre = nombre;
         this.especie = especie;
         this.raza = raza;
         this.edad = edad;
         this.dueno = dueno;
-        //cada mascota crea automaticamente el historial medico
+
+        // Composición.
         this.historialMedico = new HistorialMedico();
     }
 
     /**
-     * getters
+     * Valida los datos de la mascota.
      */
+    private void validarDatos(int id, String nombre,
+                              String especie, String raza,
+                              int edad, Dueno dueno)
+            throws DatosInvalidosException {
+
+        if (id <= 0) {
+            throw new DatosInvalidosException(
+                    "El ID de la mascota debe ser mayor que cero.");
+        }
+
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new DatosInvalidosException(
+                    "El nombre de la mascota no puede estar vacío.");
+        }
+
+        if (especie == null || especie.trim().isEmpty()) {
+            throw new DatosInvalidosException(
+                    "La especie no puede estar vacía.");
+        }
+
+        if (raza == null || raza.trim().isEmpty()) {
+            throw new DatosInvalidosException(
+                    "La raza no puede estar vacía.");
+        }
+
+        if (edad < 0) {
+            throw new DatosInvalidosException(
+                    "La edad de la mascota no puede ser negativa.");
+        }
+
+        if (dueno == null) {
+            throw new DatosInvalidosException(
+                    "La mascota debe tener un dueño.");
+        }
+    }
 
     public int getId() {
         return id;
@@ -66,42 +115,70 @@ public class Mascota {
         return historialMedico;
     }
 
-    /**
-     * setters
-     */
+    public void setId(int id) throws DatosInvalidosException {
 
-    public void setId(int id) {
+        if (id <= 0) {
+            throw new DatosInvalidosException(
+                    "El ID debe ser mayor que cero.");
+        }
+
         this.id = id;
     }
 
-    public void setNombre(String nombre) {
+    public void setNombre(String nombre)
+            throws DatosInvalidosException {
+
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new DatosInvalidosException(
+                    "El nombre no puede estar vacío.");
+        }
+
         this.nombre = nombre;
     }
 
-    public void setEspecie(String especie) {
+    public void setEspecie(String especie)
+            throws DatosInvalidosException {
+
+        if (especie == null || especie.trim().isEmpty()) {
+            throw new DatosInvalidosException(
+                    "La especie no puede estar vacía.");
+        }
+
         this.especie = especie;
     }
 
-    public void setEdad(int edad) {
-        this.edad = edad;
-    }
+    public void setRaza(String raza)
+            throws DatosInvalidosException {
 
-    public void setRaza(String raza) {
+        if (raza == null || raza.trim().isEmpty()) {
+            throw new DatosInvalidosException(
+                    "La raza no puede estar vacía.");
+        }
+
         this.raza = raza;
     }
 
-    public void setDueno(Dueno dueno) {
+    public void setEdad(int edad)
+            throws DatosInvalidosException {
+
+        if (edad < 0) {
+            throw new DatosInvalidosException(
+                    "La edad no puede ser negativa.");
+        }
+
+        this.edad = edad;
+    }
+
+    public void setDueno(Dueno dueno)
+            throws DatosInvalidosException {
+
+        if (dueno == null) {
+            throw new DatosInvalidosException(
+                    "La mascota debe tener un dueño.");
+        }
+
         this.dueno = dueno;
     }
-
-    public void setHistorialMedico(HistorialMedico historialMedico) {
-        this.historialMedico = historialMedico;
-    }
-
-    /**
-     * devuelve la informacion de la mascota
-     * @return Informacion de la mascota
-     */
 
     @Override
     public String toString() {

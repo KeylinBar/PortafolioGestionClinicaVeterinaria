@@ -1,53 +1,69 @@
-/**
- * representa el historial medico de la mascota
- */
 package model;
+
+import exception.DatosInvalidosException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Representa el historial médico de una mascota.
+ * Mantiene los tratamientos asociados a la mascota.
+ */
 public class HistorialMedico {
-    private ArrayList<Tratamiento> tratamientos;
+
+    private final List<Tratamiento> tratamientos;
 
     /**
-     * constructor de la clase
-     * inicializa la lista de tratamientos
+     * Constructor del historial médico.
      */
-
-    public HistorialMedico(){
+    public HistorialMedico() {
         tratamientos = new ArrayList<>();
     }
 
     /**
-     * agrega un tratamiento al historial medico
-     * @param tratamiento model.Tratamiento que se desea registrar
+     * Agrega un tratamiento al historial.
+     *
+     * @param tratamiento tratamiento que se desea registrar.
+     * @throws DatosInvalidosException si el tratamiento es nulo.
      */
+    public void agregarTratamiento(Tratamiento tratamiento)
+            throws DatosInvalidosException {
 
-    public void agregarTratamiento(Tratamiento tratamiento) {
+        if (tratamiento == null) {
+            throw new DatosInvalidosException(
+                    "No se puede agregar un tratamiento nulo.");
+        }
+
         tratamientos.add(tratamiento);
     }
 
     /**
-     * devuelve la lista de tratamientos registrados
-     * @return lsita de tratamientos.
+     * Devuelve los tratamientos registrados.
+     *
+     * Se devuelve una lista no modificable para proteger
+     * el encapsulamiento de la clase.
+     *
+     * @return lista de tratamientos.
      */
-
-    public ArrayList<Tratamiento> getTratamientos() {
-        return tratamientos;
+    public List<Tratamiento> getTratamientos() {
+        return Collections.unmodifiableList(tratamientos);
     }
 
     /**
-     * muestra todos los tratamientos registrados en el historial
+     * Muestra los tratamientos registrados.
      */
-
     public void mostrarHistorial() {
+
         if (tratamientos.isEmpty()) {
-            System.out.println("No hay tratamientos registrados");
+            System.out.println("No hay tratamientos registrados.");
             return;
         }
 
         System.out.println("==== HISTORIAL MÉDICO ====");
 
-        for (Tratamiento tratamiento: tratamientos) {
+        for (Tratamiento tratamiento : tratamientos) {
             System.out.println(tratamiento);
-            System.out.println("___________________________");
+            System.out.println("---------------------------");
         }
     }
 }

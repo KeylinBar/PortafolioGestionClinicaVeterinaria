@@ -2,6 +2,7 @@
  * Representa al dueño de una o varias mascotas registradas en la clinica
  */
 package model;
+import exception.DatosInvalidosException;
 public class Dueno extends Persona {
 
     private String direccion;
@@ -13,8 +14,17 @@ public class Dueno extends Persona {
      * @param correo Correo electrónico.
      */
 
-    public Dueno(int id, String nombre, String telefono, String direccion, String correo) {
+    public Dueno(int id, String nombre, String telefono, String direccion, String correo)
+        throws DatosInvalidosException{
+
         super(id, nombre, telefono);
+        if (direccion == null || direccion.trim().isEmpty()) {
+            throw new DatosInvalidosException("La dirección no puede estar vacío.");
+        }
+        if (correo == null || correo.trim().isEmpty()) {
+            throw new DatosInvalidosException("El correo no puede estar vacío.");
+        }
+
         this.direccion = direccion;
         this.correo = correo;
     }
@@ -35,11 +45,22 @@ public class Dueno extends Persona {
      * Setters
      */
 
-    public void setDireccion(String direccion) {
+    public void setDireccion(String direccion)
+            throws DatosInvalidosException {
+        if (direccion == null || direccion.trim().isEmpty()){
+            throw new DatosInvalidosException("La dirección no puede estar vacía.");
+        }
+
         this.direccion = direccion;
     }
 
-    public void setCorreo(String correo) {
+    public void setCorreo(String correo)
+            throws DatosInvalidosException {
+
+        if (correo == null || correo.trim().isEmpty()) {
+            throw new DatosInvalidosException("El correo no puede estar vacío.");
+        }
+
         this.correo = correo;
     }
 
